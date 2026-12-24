@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamLens: check a suspicious message</title>
+<meta name="description" content="Paste an SMS, WhatsApp message or email. ScamLens marks what looks suspicious and tells you what to do next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="ScamLens home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M18 18l7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <rect x="6.5" y="10.5" width="11" height="4" rx="1" fill="#FFE45C" opacity=".95"/>
+    </svg>
+    <span>ScamLens</span>
+  </a>
+  <p class="top-note">Free check for SMS, WhatsApp and email scams in India</p>
+</header>
+
+<main class="layout">
+  <section class="ask" aria-labelledby="h-ask">
+    <h1 id="h-ask">Got a message that feels off?</h1>
+    <p class="lede">Paste it below. ScamLens marks what looks suspicious and tells you what to do next.</p>
+
+    <form id="form" novalidate>
+      <label for="msg" class="field-label">Message to check</label>
+      <textarea id="msg" name="message" rows="9" maxlength="2000" spellcheck="false"
+        placeholder="Paste the SMS, WhatsApp text or email here. English, Hindi, Gujarati and Hinglish all work."></textarea>
+      <div class="form-row">
+        <span id="count" class="count" aria-live="off">0 / 2000</span>
+        <button id="go" type="submit" class="primary">Check message</button>
+      </div>
+    </form>
+
+    <div class="samples" role="group" aria-label="Try a sample message">
+      <span class="samples-label">Try a sample:</span>
+      <button type="button" class="chip" data-sample="kyc">Bank KYC text</button>
+      <button type="button" class="chip" data-sample="upi">UPI refund</button>
+      <button type="button" class="chip" data-sample="job">Job offer</button>
+      <button type="button" class="chip" data-sample="otp">Genuine OTP</button>
+    </div>
+
+    <p class="privacy">Your message is not saved. Only anonymous totals are kept, with no message text.</p>
+  </section>
+
+  <section class="answer" aria-labelledby="h-answer" aria-live="polite">
+    <h2 id="h-answer" class="visually-hidden">Result</h2>
+
+    <div id="empty" class="empty">
+      <p class="empty-title">The verdict appears here.</p>
+      <p>ScamLens looks for:</p>
+      <ul>
+        <li>Pressure to act fast, or threats to block your account or SIM</li>
+        <li>Requests for an OTP, PIN, password or money upfront</li>
+        <li>Fake or lookalike links, and shortened links that hide the destination</li>
+        <li>Messages pretending to be a bank, courier, police or government office</li>
+      </ul>
+    </div>
+
+    <div id="loading" class="loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Reading the message…</p>
+    </div>
+
+    <div id="error" class="error" role="alert" hidden>
+      <p id="error-title" class="error-title"></p>
+      <p id="error-body"></p>
+    </div>
+
+    <article id="result" hidden>
+      <p id="verdict" class="verdict"></p>
+      <p id="type" class="type"></p>
+
+      <div class="scale" aria-hidden="true">
+        <div class="scale-track"><i class="z-safe"></i><i class="z-care"></i><i class="z-scam"></i></div>
+        <div id="marker" class="marker"></div>
+        <div class="scale-ticks"><span style="left:35%">35</span><span style="left:65%">65</span></div>
+      </div>
+      <p id="score-text" class="score-text"></p>
+
+      <h3>Your message, marked</h3>
+      <p id="marked" class="marked" lang=""></p>
+      <p id="marked-note" class="small"></p>
+
+      <h3>Why</h3>
+      <p id="explanation" class="explanation"></p>
+      <ul id="flags" class="flags"></ul>
+
+      <h3>What to do</h3>
+      <ol id="actions" class="actions"></ol>
+
+      <details class="how">
+        <summary>How this score was made</summary>
+        <div id="breakdown" class="breakdown"></div>
+        <p class="small">Pattern checks are fixed rules. The AI review reads the full message. The final score blends both, and some patterns, like a request for your OTP, can never be scored as safe.</p>
+      </details>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>ScamLens can be wrong. When in doubt, contact your bank through its official app or website, not through details in the message.</p>
+  <p>Lost money or shared a code? Call <strong>1930</strong> at once, or report at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

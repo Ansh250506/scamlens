@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.zip
+.pkg/
+.site/
+.ipsalt
+.aws-sam/
